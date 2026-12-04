@@ -17,6 +17,16 @@
 // Freshness anchor (drand quicknet, round 34521130):
 //   makefun anchor 52233b28bdccfa26d517f7497ced6dfeaee97f19 round 34521130
 //
-// Deterministic, offline, no network: stdout is exactly this one word.
+// Deterministic, offline, no network: stdout is exactly this one word,
+// and the same word is written to entry.txt in the output directory —
+// that file is what the judge compares entries by. The output directory
+// is /output in the grader; outside it, MAKEFUN_OUTPUT_DIR stands in.
 
-console.log("petrichor");
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const WORD = "petrichor";
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), WORD + "\n", "utf8");
+console.log(WORD);
